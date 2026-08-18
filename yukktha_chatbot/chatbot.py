@@ -211,7 +211,7 @@ with left_col:
 
     st.subheader("📄 My Resume")
 
-    with open("S_Yukktha.pdf", "rb") as pdf_file:
+    with open(PDF_PATH, "rb") as pdf_file:
         pdf_data = pdf_file.read()
 
     base64_pdf = base64.b64encode(
