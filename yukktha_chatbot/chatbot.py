@@ -6,6 +6,8 @@ from pypdf import PdfReader
 import json
 import base64
 from pathlib import Path
+BASE_DIR = Path(__file__).resolve().parent
+PDF_PATH = BASE_DIR / "S_Yukktha.pdf"
 # ----------------------------------
 # Load Environment Variables
 # ----------------------------------
@@ -103,8 +105,6 @@ tools = [
 @st.cache_resource
 def load_resume():
 
-    BASE_DIR = Path(__file__).resolve().parent
-    PDF_PATH = BASE_DIR / "S_Yukktha.pdf"
     reader = PdfReader(PDF_PATH)
 
     text = ""
