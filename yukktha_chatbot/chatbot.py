@@ -211,26 +211,9 @@ with left_col:
 
     st.subheader("📄 My Resume")
 
-    with open(PDF_PATH, "rb") as pdf_file:
-        pdf_data = pdf_file.read()
+    st.pdf(PDF_PATH,height=900)
 
-    base64_pdf = base64.b64encode(
-        pdf_data
-    ).decode("utf-8")
 
-    pdf_display = f"""
-    <iframe
-        src="data:application/pdf;base64,{base64_pdf}"
-        width="100%"
-        height="900"
-        type="application/pdf">
-    </iframe>
-    """
-
-    st.markdown(
-        pdf_display,
-        unsafe_allow_html=True
-    )
 
 # ----------------------------------
 # Right Side - Chatbot
